@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>3D 지도 - 우리 동네 실거래가</title>
+<meta name="description" content="서울 전체와 전국 주요 도시를 3D로 보면서 아파트 실거래가, 법원 경매, 온비드 공매 물건을 눌러 볼 수 있는 지도">
+<meta property="og:title" content="3D 지도 - 우리 동네 실거래가"><meta property="og:description" content="동네를 3D로 돌려 보며 아파트 실거래가와 경매·공매 물건 보기"><meta property="og:type" content="website">
+<script>(function(){var off=false;try{var k=new URLSearchParams(location.search).get('kv_off');if(k==='1')localStorage.setItem('hotoo_off','1');if(k==='0')localStorage.removeItem('hotoo_off');off=localStorage.getItem('hotoo_off')==='1'}catch(e){}window.hotooOff=off})()</script><script>function hotooGroup(q,r,me){var s='',h='';try{s=(new URLSearchParams(q).get('utm_source')||'').toLowerCase()}catch(e){}
+try{h=r?new URL(r).hostname.toLowerCase():''}catch(e){}
+function on(x,d){return x===d||x.slice(-d.length-1)==='.'+d}
+var AI=['chatgpt.com','chat.openai.com','openai.com','perplexity.ai','gemini.google.com','copilot.microsoft.com','claude.ai','wrtn.ai',
+'clova-x.naver.com','cue.search.naver.com','grok.com','x.ai','chat.deepseek.com','you.com','phind.com','genspark.ai','felo.ai','kagi.com','meta.ai','chat.mistral.ai'],
+SHORT={chatgpt:'chatgpt.com',openai:'openai.com',perplexity:'perplexity.ai',gemini:'gemini.google.com',copilot:'copilot.microsoft.com',claude:'claude.ai'};
+function kind(x,u){var d=AI.filter(function(d){return on(x,d)})[0]||(u&&SHORT[x]);if(d)return {g:'ai',s:d};
+if(on(x,'youtube.com')||on(x,'youtu.be')||/(^|\.)youtube$/.test(x))return {g:'youtube',s:''};
+if(/(^|\.)(google|yahoo)\.[a-z.]+$/.test(x)||['naver.com','daum.net','bing.com','zum.com','duckduckgo.com'].some(function(d){return on(x,d)})
+||(u&&/^(google|naver|daum|bing|zum|duckduckgo|yahoo)$/.test(x)))return {g:'search',s:''};
+return {g:'other',s:''}}
+if(s)return kind(s,1);if(h&&h!==me)return kind(h,0);return {g:h?'':'direct',s:''}}
+(function(){var off=false;try{var k=new URLSearchParams(location.search).get('kv_off');if(k==='1')localStorage.setItem('hotoo_off','1');
+if(k==='0')localStorage.removeItem('hotoo_off');off=localStorage.getItem('hotoo_off')==='1'}catch(e){}window.hotooOff=off;
+var r=hotooGroup(location.search,document.referrer,location.hostname),g=r.g,a=r.s;
+try{if(g)sessionStorage.setItem('hotoo_sg',g+'|'+a);else{var v=(sessionStorage.getItem('hotoo_sg')||'direct|').split('|');g=v[0];a=v[1]||''}}catch(e){g=g||'direct'}
+window.hotooSG=g;window.hotooAI=g==='ai'?a:''})()</script><script>if(!window.hotooOff){(function(){var e=document.createElement('script');e.async=true;e.src='https://www.googletagmanager.com/gtag/js?id=G-4T5LH9291H';document.head.appendChild(e)})();window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var c={site:'map3d'};c.source_group=window.hotooSG||'direct';if(window.hotooAI)c.ai_source=window.hotooAI;gtag('js',new Date());gtag('config','G-4T5LH9291H',c);window.hotooTrack=function(n,p,done){p.transport_type='beacon';if(done){p.event_callback=done;p.event_timeout=400}gtag('event',n,p)}}</script><script>window.track=function(n,v){if(window.hotooTrack)window.hotooTrack('site_click',{track_name:n+(v?': '+v:''),source_group:window.hotooSG||'direct'})}</script>
+<meta name="claude:search" content="우리 동네 실거래가 사이트의 3D 지도 메뉴. 서울 전체와 전국 주요 도시를 3D로 돌려 보는 지도. 왼쪽 패널에서 동네를 고르거나 역과 아파트 이름을 찾고, 지도 위 이름표를 누르면 실거래가와 법원 경매, 온비드 공매 물건이 나온다. 부동산 3D 지도, 실거래가 지도, 경매 지도.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#101418;--sub:#59616a;--line:#dfe3e7;--soft:#f3f5f7;--rail:#0b57b7;--bid:#b8390e;--side:348px}
+html,body{margin:0;height:100%;overflow:hidden;background:#b9cbda;color:var(--ink);font:16px/1.45 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+canvas{display:block;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e8662a;outline-offset:1px}
+#top{position:fixed;inset:0 0 auto;z-index:4;display:flex;gap:28px;align-items:center;height:64px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+.yt{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:38px;margin-left:auto;padding:0 15px 0 10px;border-radius:19px;background:#d90f17;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.yt:hover{background:#b80b12}
+.yt svg{width:20px;height:20px;fill:currentColor}
+.chips .yt{display:none}
+.eco{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:38px;margin-left:auto;padding:0 13px 0 7px;border:1px solid var(--line);border-radius:19px;color:inherit;font-size:15px;font-weight:700;text-decoration:none}
+.eco+.yt{margin-left:-14px}
+.eco svg{width:26px;height:26px}
+@media (max-width:1180px){.eco span{display:none}.eco{padding:0 6px}#top{gap:14px}#top nav a{padding-inline:8px}}
+#top>a:first-child{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:inherit;text-decoration:none;flex:none}
+#top .mk{width:30px;height:30px}
+nav a{text-decoration:none}
+#top nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#top nav a{display:flex;align-items:center;height:64px;padding:4px 12px 0;color:var(--sub);border-bottom:4px solid transparent;white-space:nowrap}
+#top nav a:hover{color:var(--ink)}
+#top nav a.on{color:var(--ink);font-weight:700;border-bottom-color:#ffd92e}
+#top nav svg,#top nav u{display:none}
+#side{position:fixed;left:0;top:64px;bottom:0;width:var(--side);background:#fff;display:flex;flex-direction:column;z-index:3}
+#side header{padding:18px 20px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:22px;line-height:1.2;white-space:nowrap}
+#st{margin:0;font-size:13px;color:var(--sub);text-align:right}
+#find{position:relative;margin:0 20px;display:flex;gap:8px;z-index:2}
+#find input{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:16px}
+#find ul{list-style:none;position:absolute;left:0;right:0;top:52px;margin:0;padding:0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 6px 24px #13202c40}
+#find li button{display:block;width:100%;min-height:44px;padding:8px 14px;border:0;background:none;text-align:left;font-size:15px}
+#find li button:hover,#find li button:focus-visible{background:var(--soft)}
+#find li p{margin:0;padding:12px 14px;font-size:15px}
+#open{display:none;height:48px;padding:0 14px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.chips{display:flex;gap:20px;padding:10px 20px 12px;border-bottom:1px solid var(--line)}
+.chips button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-size:15px}
+.chips button::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#fff 7px,transparent 7.5px) #9aa8b4}
+.chips [aria-pressed=true]::before{background:radial-gradient(circle at 24px 10px,#fff 7px,transparent 7.5px) var(--ink)}
+.chips #tAu[aria-pressed=true]::before{background-color:var(--bid)}
+#go,#card{flex:1;overflow-y:auto;padding:14px 20px 20px}
+#go h2{margin:14px 0 4px;font-size:14px;color:var(--sub)}
+#go h2:first-child{margin-top:0}
+#go div{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:0 -10px}
+#go .vids{display:block;margin:24px 0 0}
+#go button{min-height:44px;padding:6px 10px;border:0;border-radius:6px;background:none;text-align:left;font-size:15px;line-height:1.25}
+#go button:hover{background:var(--soft)}
+#go button[aria-pressed=true]{background:#ffd92e;font-weight:700}
+#card .x{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-8px 0 2px;padding:0;border:0;background:none;color:var(--rail);font-size:15px}
+#card h2{margin:0 0 2px;font-size:24px;line-height:1.25}
+#card p{margin:0 0 12px;font-size:14px;color:var(--sub)}
+#card h2+p{margin-bottom:14px}
+.vids{margin:20px 0 16px}.vids h3{margin:0 0 8px;font-size:16px}.vids a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line,#0002)}.vids a:hover b{text-decoration:underline}.vids img{flex:none;width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000}.vids img.tall{width:44px;aspect-ratio:9/14}.vids b{font-size:14px;line-height:1.4}
+#card .sum{display:grid;grid-template-columns:repeat(3,auto);gap:0;margin:0 0 14px;border-block:2px solid var(--ink)}
+#card .sum div{padding:10px 0 11px}
+#card .sum div+div{padding-left:14px;border-left:1px solid var(--line)}
+#card .sum dt{font-size:13px;color:var(--sub)}
+#card .sum dd{margin:0;font-weight:700;font-size:19px;line-height:1.3;white-space:nowrap}
+#card .sort{display:flex;gap:6px;margin:0 0 4px}
+#card .sort button{flex:1;min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;white-space:nowrap}
+#card .sort [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}
+#card h3{margin:20px 0 8px;font-size:18px}
+#card ul{list-style:none;margin:0;padding:0}
+#card .it{padding:16px 0 14px;border-top:1px solid var(--line)}
+#card .it:first-child{border-top:0}
+#card .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px}
+#card .t b{font-size:15px}
+#card .bid b{color:var(--bid)}
+#card .pub b{color:var(--rail)}
+#card .t span{flex:none;color:var(--sub)}
+#card .t .hot{color:var(--bid);font-weight:700}
+#card .it .pr{margin:3px 0 0;font-weight:700;font-size:23px;line-height:1.3;color:var(--ink)}
+#card .it .pr small{all:unset;margin-left:4px;font-weight:400;font-size:15px;color:var(--sub)}
+#card .bar{height:8px;margin:7px 0 5px;border-radius:4px;overflow:hidden;background:#e4e8ec}
+#card .bar i{display:block;height:100%;border-radius:4px;background:var(--ink)}
+#card .bid .bar i{background:var(--bid)}
+#card .pub .bar i{background:var(--rail)}
+#card .it p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+#card .it p.s{color:var(--sub)}
+#card .it p.w{margin-top:8px;padding:8px 10px;border-radius:6px;background:#fdeee7;color:#7d2506}
+#card .row a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+#card .row li:first-child a{border-top:0}
+#card .row a:hover b:first-child{text-decoration:underline}
+#card .row b{display:block;font-size:16px;line-height:1.3}
+#card .row span{font-size:14px;color:var(--sub)}
+#card .row a>b{flex:none;font-size:18px}
+#card .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-align:center;text-decoration:none}
+#card .go:hover{background:var(--soft)}
+#card .go.main{background:#ffd92e;border-color:#ffd92e}
+#card .src{margin:22px 0 0;font-size:13px}
+#card .more{width:100%;min-height:48px;margin-bottom:12px;border:0;border-radius:8px;background:var(--soft);font-weight:700;font-size:15px}
+#lb div{position:fixed;left:0;top:0;padding:2px 7px;border-radius:4px;color:#fff;background:#13202cb0;font-size:13px;line-height:1.4;white-space:nowrap;pointer-events:none}
+#lb .st{background:var(--rail)}
+#lb .lm{background:var(--ink);font-weight:700}
+#lb .ap{background:#ffd92e;color:var(--ink);font-size:14px}
+#lb .au{background:var(--bid);font-size:14px}
+#lb b{margin-left:5px}
+#ring{position:fixed;left:0;top:0;width:64px;height:64px;border:4px solid #e8662a;border-radius:32px;pointer-events:none}
+#hint{position:fixed;left:calc(50% + var(--side) / 2);bottom:52px;transform:translateX(-50%);margin:0;padding:10px 16px;border-radius:8px;background:#13202ce6;color:#fff;font-size:15px;white-space:nowrap;pointer-events:none}
+#cp{position:fixed;right:16px;top:80px;display:grid;gap:8px;justify-items:end;pointer-events:none}
+#dial{position:relative;width:48px;height:48px;border-radius:24px;background:#fff;box-shadow:0 1px 6px #13202c40}
+#rose{position:absolute;inset:0;width:48px;height:48px}
+#face{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700}
+#home{pointer-events:auto;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 6px #13202c40;font-weight:700;font-size:15px}
+#home:hover{background:var(--soft)}
+#home:active{background:var(--ink);color:#fff}
+#pad{position:fixed;right:16px;bottom:52px;display:grid;border-radius:8px;overflow:hidden;background:#fff}
+#pad button{width:46px;height:46px;border:0;border-top:1px solid var(--line);background:#fff;font-weight:700;font-size:24px;line-height:1;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button:first-child{border-top:0}
+#pad button:active{background:var(--ink);color:#fff}
+small{position:fixed;left:var(--side);right:0;bottom:0;padding:5px 16px;font-size:13px;white-space:nowrap;overflow-x:auto;background:#ffffffc8;scrollbar-width:none}
+small.w{white-space:normal;background:#fff;max-height:50vh;overflow-y:auto}small:not(.w) span{display:none}small button{border:0;background:none;font:inherit;font-weight:700;text-decoration:underline;padding:8px 8px 8px 0;margin:-4px 0;height:auto;min-height:36px;width:auto;color:inherit;cursor:pointer}
+@media(max-width:1050px) and (min-width:761px){#top{gap:10px;padding:0 16px}#top nav{gap:0}#top nav a{flex:none;padding-inline:5px;font-size:15px}#top .yt{font-size:0;gap:0;padding:0 10px;margin-left:0}}
+@media(max-width:860px) and (min-width:761px){#top .eco{display:none}#top nav a{padding-inline:2px;font-size:13px}}
+@media (max-width:760px){
+#top{inset:auto 0 0;height:auto;padding:0 0 env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line)}
+#top>a{display:none!important}
+.chips .yt{display:inline-flex;min-height:44px;padding:0 12px;border-radius:8px}
+#top nav{flex:1;gap:0;overflow:visible}
+#top nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;height:68px;padding:6px 0 0;font-size:13px;border:0}
+#top nav span{display:none}
+#top nav u{display:block;text-decoration:none}
+#top nav svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#top nav a.on svg{background:#ffd92e;border-radius:9px;box-shadow:0 0 0 4px #ffd92e,8px 0 0 4px #ffd92e,-8px 0 0 4px #ffd92e}
+#top nav a.on u{margin-top:4px}
+#side{top:0}
+#cp{top:132px;right:12px}
+small{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+#pad,#hint{bottom:calc(120px + env(safe-area-inset-bottom))!important}
+:root{--side:0px}
+#side{right:0;bottom:auto;width:auto;background:none}
+#side header{display:none}
+#find{margin:12px 12px 0}
+#find input{border:0;box-shadow:0 2px 10px #13202c33}
+#open{display:block}
+.chips{gap:8px;padding:8px 12px;border:0}
+.chips button{padding:0 12px 0 10px;border-radius:8px;background:#fff}
+#go,#card{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));max-height:52%;background:#fff;border-radius:12px 12px 0 0;box-shadow:0 -4px 24px #13202c33}
+#go:not(.on){display:none}
+}
+/* 단지 화면 안에 넣은 지도(?embed=1): 메뉴 · 찾기 칸 없이 지도만 */
+.embed{--side:0px}
+.embed :is(#top,#side,#pad,#hint){display:none!important}
+.embed small{bottom:8px!important}
+.embed #cp{top:12px!important;right:12px!important}
+</style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+
+<header id="top"><a href="https://hotoo-class.github.io/jip/nopwd/#home"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ffd92e"/><path d="M9 31V18l8-6 8 6v13" fill="#101418"/><path d="M22 31V13l9-4v22z" fill="#101418" opacity=".55"/><path d="M14 31v-7h6v7z" fill="#ffd92e"/></svg>우리 동네 실거래가</a><nav aria-label="메뉴">
+<a href="https://hotoo-class.github.io/jip/nopwd/#home"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.500v-13L15 7zM9 4v13M15 7v13"/></svg><span>지도</span><u>지도</u></a>
+<a href="./" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500 12 12l8-4.500M12 12v9"/></svg><span>3D 지도</span><u>3D</u></a>
+<a href="https://hotoo-class.github.io/jip/plan/"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h7M11 4v4M11 12v4M15 20v-8h5"/></svg><span>3D 집 만들기</span><u>3D 집</u></a>
+<a href="https://hotoo-class.github.io/jip/nopwd/#find"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><span>단지 찾기</span><u>찾기</u></a>
+<a href="https://hotoo-class.github.io/jip/nopwd/#rank"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>순위</span><u>순위</u></a>
+<a href="https://hotoo-class.github.io/jip/nopwd/#auction"><svg viewBox="0 0 24 24"><path d="m13 4 6 6M10.500 6.500l6 6M12 8l-8 8 2.500 2.500 8-8M13 20.500h8"/></svg><span>경매·공매</span><u>경매</u></a>
+<a href="https://hotoo-class.github.io/jip/nopwd/#mine"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg><span>관심 단지</span><u>관심</u></a>
+<a href="https://hotoo-class.github.io/jip/nopwd/#loan"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>계산·안내</span><u>계산</u></a></nav><a class="eco" href="https://hotoo-class.github.io/" aria-label="호랑이투자학당 경제 기록"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#07090d"/><path d="M9 28l8-9 6 5 9-12" fill="none" stroke="#ffc400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>경제 기록</span></a><a class="yt" href="https://www.youtube.com/@%ED%98%B8%EB%9E%91%EC%9D%B4%ED%88%AC%EC%9E%90%ED%95%99%EB%8B%B9" target="_blank" rel="noopener" aria-label="유튜브 호랑이투자학당 새 창으로 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube</a></header>
+<aside id="side">
+<header><h1>3D 지도</h1><p id="st">지도를 불러오는 중</p></header>
+<form id="find" role="search"><input type="search" id="q" placeholder="역, 아파트 이름" aria-label="역이나 아파트 이름 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="open" aria-expanded="false">동네</button><ul id="rs"></ul></form>
+<div class="chips"><button id="tAp" aria-pressed="true">실거래가</button><button id="tAu" aria-pressed="true">경매·공매</button><a class="yt" href="https://www.youtube.com/@%ED%98%B8%EB%9E%91%EC%9D%B4%ED%88%AC%EC%9E%90%ED%95%99%EB%8B%B9" target="_blank" rel="noopener" aria-label="유튜브 호랑이투자학당 새 창으로 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a></div>
+<section id="card" aria-live="polite" hidden></section>
+<nav id="go" aria-label="동네 고르기"></nav>
+</aside>
+<div id="lb" aria-hidden="true"></div>
+<div id="ring" hidden></div>
+<p id="hint"></p>
+<div id="cp"><div id="dial" role="img" aria-label="북쪽을 보는 중"><svg id="rose" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l5 8H19z" fill="#c81e1e"/></svg><b id="face">북</b></div><button id="home" title="보던 자리는 그대로 두고 높이와 각도만 처음처럼">구도 초기화</button></div>
+<div id="pad"><button data-k="in" aria-label="확대">+</button><button data-k="out" aria-label="축소">−</button><button data-k="left" aria-label="지도를 오른쪽으로 돌리기">↻</button><button data-k="right" aria-label="지도를 왼쪽으로 돌리기">↺</button></div>
+<small><button onclick="this.textContent=this.parentNode.classList.toggle('w')?'접기':'출처 모두 보기'">출처 모두 보기</button> 새로 채운 건물의 높이와 외벽 무늬는 추정. 지도 © OpenStreetMap, 빈 동네 건물 East Asian Buildings. <span>방문 통계에 구글 애널리틱스를 씁니다(<a href="https://hotoo-class.github.io/privacy/">개인정보처리방침</a>). 실거래가 국토교통부, 경매 법원경매정보, 공매 온비드. 지도 © OpenStreetMap contributors (ODbL), 빈 동네 건물 <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener">East Asian Buildings</a>(CC BY 4.0, 겹치는 것을 빼고 다듬음), 지형 Copernicus DEM © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018 (EU, ESA). 외벽 무늬와 일부 높이는 추정, 빈 동네를 채운 건물의 높이는 모두 추정</span></small>
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js'
+import { build, dispose, groundAt, sunDir, uni, LOW } from './city.js'
+const st = document.getElementById('st'), go = document.getElementById('go'), lb = document.getElementById('lb')
+const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.75 : 2)); R.setSize(innerWidth, innerHeight); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .92; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; document.body.prepend(R.domElement)
+const S = new THREE.Scene(), HAZE = 0xb4c6d4; S.fog = new THREE.Fog(HAZE, 1800, 6200)
+const C = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 5, 30000)
+const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: sunDir }, seam: { value: 0 } }, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: `varying vec3 d; uniform vec3 sun; uniform float seam; float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){ vec3 v=normalize(d); float y=max(v.y,0.); vec3 c=mix(vec3(.50,.63,.74),vec3(.10,.26,.55),pow(y,.55)); float s=max(dot(v,sun),0.); c+=vec3(1.,.8,.55)*(pow(s,8.)*.18+pow(s,900.)*18.); if(v.y>.02){ vec2 p=v.xz/(v.y+.12)*1.7; float f=n(p)*.5+n(p*2.1)*.28+n(p*4.3)*.15+n(p*9.)*.07; c=mix(c,vec3(.92,.94,.96),smoothstep(.52,.80,f)*smoothstep(.02,.25,v.y)*.75); } if(v.y<0.) c=mix(vec3(.50,.63,.74),vec3(.24,.24,.22),smoothstep(0.,-.25,v.y)); gl_FragColor=vec4(c,1.); #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.7059,.7765,.8314),seam*(1.-smoothstep(.0,.07,normalize(d).y)));
+  }`.replace('gl_FragColor=vec4(c,1.); #', 'gl_FragColor=vec4(c,1.);\n#') })
+const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), skyMat); sky.scale.setScalar(15000); sky.frustumCulled = false; S.add(sky)
+{ const e = new THREE.Scene(), m = sky.clone(); m.scale.setScalar(50); e.add(m); S.environment = new THREE.PMREMGenerator(R).fromScene(e, .01, 1, 100).texture; S.environmentIntensity = .75; skyMat.uniforms.seam.value = 1 }   // 지평선을 안개색과 맞춘다(빛 계산을 끝낸 뒤)
+const sun = new THREE.DirectionalLight(0xffe9cc, 3.6); sun.castShadow = true; sun.shadow.mapSize.setScalar(LOW ? 2048 : 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6; S.add(sun, sun.target)
+const far = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000), new THREE.MeshBasicMaterial({ color: 0x8b9a9c })); far.rotation.x = -Math.PI / 2; S.add(far)
+const D = await (await fetch('data/map.json')).json(), blocks = {}, live = new Map(), RAD = LOW ? 2300 : 3400, gl = new GLTFLoader(), VIEW = { jamsil: [-0.75, .40, 1700], gwanghwamun: [0.15, .42, 1100], yeouido: [-2.4, .32, 1900], haeundae: [2.6, .35, 1700], yongsan: [2.7, .38, 2200] }
+let O = [0, 0], tgt = new THREE.Vector3(), az = 0, el = 0, dist = 2000, gen = 0, dirty = true, queue = [], marks = []
+const tileOf = (x, z) => live.get(`${Math.floor((O[0] + x) / 1000)}_${Math.floor((O[1] - z) / 1000)}`)
+const hAt = (x, z) => { const t = tileOf(x, z); if (!t?.d) return null; const e = O[0] + x, n = O[1] - z; return groundAt(t.d, e - Math.floor(e / 1000) * 1000, n - Math.floor(n / 1000) * 1000) }
+const block = (k) => blocks[k] ??= fetch(`data/b${k}.json`).then((r) => { if (!r.ok) throw 0; return r.json() }).catch((e) => { delete blocks[k]; throw e })
+function show() { const v = [...live.values()], n = v.filter((t) => t.g).length; st.textContent = n < v.length ? `건물 세우는 중 ${n} / ${v.length}칸` : `주변 ${n}km², 건물 ${v.reduce((a, t) => a + t.d.b.length, 0).toLocaleString()}동` }
+function refresh() {
+  const E = O[0] + tgt.x, N = O[1] - tgt.z, id = gen
+  for (const k of D.tiles) { const [e, n] = k.split('_').map(Number), d = Math.hypot(e * 1000 + 500 - E, n * 1000 + 500 - N)
+    if (d < RAD && !live.has(k)) { const t = {}; live.set(k, t); block(`${Math.floor(e / 9)}_${Math.floor(n / 9)}`).then((b) => { if (id !== gen || live.get(k) !== t) return; t.d = b[k]; queue.push([d, k, e, n, t]) }).catch(() => { if (live.get(k) === t) live.delete(k); st.textContent = '일부 칸을 불러오지 못했어요. 동네 단추를 다시 눌러 주세요' }) }
+    else if (d > RAD + 1500 && live.has(k)) { const t = live.get(k); if (t.g) { S.remove(t.g); dispose(t.g) } live.delete(k) } }
+  show()
+}
+function work() { // 가까운 칸부터 한 번에 하나씩 세운다
+  if (!queue.length) return; queue.sort((a, b) => a[0] - b[0]); const [d, k, e, n, t] = queue.shift(); if (live.get(k) !== t) return
+  t.g = build(t.d, [e, n], !LOW && d < 1300); t.g.position.set(e * 1000 - O[0], 0, -(n * 1000 - O[1])); S.add(t.g); dirty = true; if (d < 900) { const h = hAt(tgt.x, tgt.z); if (h !== null) { tgt.y = h + 25; } }
+  far.position.y = Math.min(...[...live.values()].filter((q) => q.g).map((q) => (q.lo ??= Math.min(...q.d.z)))) - 8
+  t.names = t.d.a.map(([nm, g]) => { let x = 0, y = 0; for (let i = 0; i < g.length; i += 2) { x += g[i]; y += g[i + 1] } return [nm, x / g.length / 5 + e * 1000, y / g.length / 5 + n * 1000, g.length] }); show(); landmarks()
+}
+function landmarks() { for (const m of D.lm) { const x = m[2] - O[0], z = -(m[3] - O[1]), h = hAt(x, z); if (h === null || marks[m[0]] === gen) continue; const id = gen; marks[m[0]] = gen
+  gl.loadAsync(`lm/${m[0]}.glb`).then((g) => { if (id !== gen) return; const o = g.scene; o.position.set(x, h, z); o.rotation.y = m[4] || 0; o.userData.lm = 1; o.traverse((q) => { if (q.isMesh) q.castShadow = q.receiveShadow = true }); S.add(o); dirty = true }).catch(() => { marks[m[0]] = 0 }) } }
+let home = [0, .5, 900], trip = null; const jumped = () => { vx = vy = lx = lz = 0; trip = null }
+function jump(p) { gen++; queue = []; for (const t of live.values()) if (t.g) { S.remove(t.g); dispose(t.g) } live.clear(); for (const o of S.children.filter((o) => o.userData.lm)) { S.remove(o); o.traverse((q) => { q.geometry?.dispose(); q.material?.dispose?.() }) }
+  O = [p[2], p[3]]; tgt.set(0, 20, 0); jumped(); [az, el, dist] = VIEW[p[0]] || (p[0] ? [-.75, .42, 1700] : [-.75, .5, 900]); if (LOW) dist *= 1.15; home = [az, el, dist]; go.classList.remove('on'); go.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.id === p[0])); { const b = document.getElementById(p[0]); if (b && !card.hidden) card.hidden = true, go.hidden = false; b?.scrollIntoView({ block: 'nearest' }) } refresh() }
+const card = document.getElementById('card'), wide = () => innerWidth > 760, side = () => wide() && !document.documentElement.classList.contains('embed') ? 348 : 0
+{ const seoul = D.places.findIndex((p) => p[0] === 'geumcheon') + 1, G = [['서울', []], ['경기·인천', []], ['그 밖의 도시', []]]; D.places.forEach((p, i) => G[i < seoul ? 0 : p[3] > 1.89e6 && p[2] < 1e6 ? 1 : 2][1].push(p))
+  for (const [t, L] of G) { const h = document.createElement('h2'), d = document.createElement('div'); h.textContent = t; go.append(h, d); for (const p of L) { const b = document.createElement('button'); b.id = p[0]; b.textContent = p[1]; b.onclick = () => { qi.value = ''; jump(p); window.track?.('map_place', p[1]); history.replaceState(null, '', '#' + p[0]) }; d.append(b) } } }
+const openB = document.getElementById('open'); openB.onclick = () => { card.hidden = true; go.hidden = false; openB.setAttribute('aria-expanded', go.classList.toggle('on')) }
+// 끌기(한 손가락) 옮기기, 두 손가락 벌리기 확대 · 비틀기 돌리기 · 위아래 기울이기, 오른쪽 끌기 돌리기, 화살표 키 옮기기
+const pt = new Map(), cv = R.domElement, has = new Set(D.tiles), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let vx = 0, vy = 0, lx = 0, lz = 0, tMove = 0
+cv.addEventListener('contextmenu', (e) => e.preventDefault()); const zoom = (f) => { dist = Math.min(4200, Math.max(70, dist * f)); dirty = true }
+const turn = (a, b) => { az += a; el = Math.min(1.45, Math.max(.04, el + b)) }
+const on = (x, z) => has.has(`${Math.floor((O[0] + x) / 1000)}_${Math.floor((O[1] - z) / 1000)}`), inside = (x, z) => on(x, z) && on(x - 800, z) && on(x + 800, z) && on(x, z - 800) && on(x, z + 800), near = (x, z) => inside(x, z) || (on(x, z) && !inside(tgt.x, tgt.z))
+const move = (dx, dy) => { // 땅이 손가락을 그대로 따라오게: 화면 1칸이 땅에서 몇 m인지로 옮긴다
+  const k = 2 * dist * Math.tan(C.fov * Math.PI / 360) / innerHeight, m = k / Math.max(.4, Math.sin(el)), s = Math.sin(az), c = Math.cos(az); let x = tgt.x - c * dx * k - s * dy * m, z = tgt.z + s * dx * k - c * dy * m
+  if (!near(x, z)) { if (near(x, tgt.z)) z = tgt.z; else if (near(tgt.x, z)) x = tgt.x; else { vx = vy = 0; return } } // 지도 끝에서는 가장자리를 따라 미끄러진다
+  tgt.x = x; tgt.z = z; dirty = true; if (Math.hypot(x - lx, z - lz) > 300) { lx = x; lz = z; refresh() } }
+// 꾹 누르기: 0.4초 가만히 누르면 카메라가 천천히 돌고, 누른 채 끌면 손을 따라 돈다. 떼면 멈춘다
+let hold = 0, spin = false, hx = 0, hy = 0; const unhold = () => { clearTimeout(hold); spin = false; ring.hidden = true }, ring = document.getElementById('ring')
+cv.addEventListener('pointerdown', (e) => { unhold(); if (e.button !== 0 || pt.size) return; hx = e.clientX; hy = e.clientY; const id = e.pointerId; hold = setTimeout(() => { const q = pt.get(id); if (!q || pt.size !== 1) return; q[2] = spin = true; vx = vy = 0; ring.style.transform = `translate(${hx - 32}px,${hy - 32}px)`; ring.hidden = false; navigator.vibrate?.(15) }, 400) })
+cv.addEventListener('pointermove', (e) => { if (pt.has(e.pointerId) && Math.hypot(e.clientX - hx, e.clientY - hy) > 8) unhold() }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(n, unhold); addEventListener('blur', unhold)
+cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.ctrlKey || e.shiftKey]); vx = vy = 0; hint.hidden = true })
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => { if (!pt.delete(e.pointerId)) return; if (pt.size || calm || performance.now() - tMove > 80) vx = vy = 0; refresh() })
+cv.addEventListener('pointermove', (e) => { const q = pt.get(e.pointerId); if (!q) return; const X = e.clientX, Y = e.clientY, dx = X - q[0], dy = Y - q[1]
+  if (pt.size === 2) { const o = [...pt].find(([i]) => i !== e.pointerId)[1], a = Math.atan2(Y - o[1], X - o[0]) - Math.atan2(q[1] - o[1], q[0] - o[0]); zoom(Math.hypot(q[0] - o[0], q[1] - o[1]) / Math.max(1, Math.hypot(X - o[0], Y - o[1]))); turn(Math.atan2(Math.sin(a), Math.cos(a)), dy * .002) }
+  else if (pt.size === 1) { if (q[2]) turn(-dx * .005, dy * .004); else { move(dx, dy); const t = performance.now(), f = 16 / Math.max(4, t - tMove); vx = vx * .6 + dx * f * .4; vy = vy * .6 + dy * f * .4; tMove = t } }
+  q[0] = X; q[1] = Y })
+cv.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * .001)) }, { passive: false })
+const held = new Set(), ACT = { ArrowLeft: (f) => move(9 * f, 0), ArrowRight: (f) => move(-9 * f, 0), ArrowUp: (f) => move(0, 9 * f), ArrowDown: (f) => move(0, -9 * f), left: (f) => turn(.022 * f, 0), right: (f) => turn(-.022 * f, 0), in: (f) => zoom(1 - .018 * f), out: (f) => zoom(1 + .018 * f) }
+addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT' || !e.key.startsWith('Arrow') || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); held.add(e.key); hint.hidden = true }); addEventListener('keyup', (e) => held.delete(e.key)); addEventListener('blur', () => held.clear())
+for (const b of document.querySelectorAll('#pad button')) { const k = b.dataset.k; b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); held.add(k) }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => held.delete(k)); b.addEventListener('click', (e) => { if (!e.detail) for (let i = 0; i < 12; i++) ACT[k](1) }); b.addEventListener('contextmenu', (e) => e.preventDefault()) }
+// 나침반은 보는 방향 표시만(누르지 않음): 가운데 글자 = 보는 쪽, 빨간 세모 = 북쪽. az 0 = 북쪽 보기, 동쪽 보기는 az -90도. '구도 초기화'는 보던 자리(x·z)는 두고 높이 · 각도 · 방향만 처음 값으로
+const near2 = (a) => az + Math.atan2(Math.sin(a - az), Math.cos(a - az)), fly = (o) => { vx = vy = 0; hint.hidden = true; const to = { az, el, dist, x: tgt.x, z: tgt.z, ...o }; if (o.az !== undefined) to.az = near2(o.az); trip = { a: { az, el, dist, x: tgt.x, z: tgt.z }, b: to, t: performance.now(), n: calm ? 1 : 650 } }
+const glide = (ms) => { if (!trip) return; const { a, b, t, n } = trip, k = Math.min(1, Math.max(0, (ms - t) / n)), q = k * k * (3 - 2 * k), m = (i) => a[i] + (b[i] - a[i]) * q; az = m('az'); el = m('el'); dist = m('dist'); tgt.x = m('x'); tgt.z = m('z'); dirty = true; if (k === 1) { trip = null; lx = tgt.x; lz = tgt.z; refresh() } }
+const rose = document.getElementById('rose'), face = document.getElementById('face'), WAY = ['북', '북동', '동', '남동', '남', '남서', '서', '북서']; let azOld = null
+const compass = () => { if (az === azOld) return; azOld = az; rose.style.transform = `rotate(${az}rad)`; const w = WAY[((Math.round(-az / (Math.PI / 4)) % 8) + 8) % 8]; if (face.textContent !== w) { face.textContent = w; face.parentNode.setAttribute('aria-label', w + '쪽을 보는 중') } }
+document.getElementById('home').onclick = () => { fly({ az: home[0], el: home[1], dist: home[2] }); window.track?.('map_home') }
+cv.addEventListener('pointerdown', () => { trip = null }); cv.addEventListener('wheel', () => { trip = null }, { passive: true }); document.getElementById('pad').addEventListener('pointerdown', () => { trip = null }); addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) trip = null })
+const hint = document.getElementById('hint'); hint.textContent = matchMedia('(pointer: coarse)').matches ? '끌면 이동, 꾹 누르면 회전, 두 손가락은 확대' : '끌면 이동, 꾹 누르면 회전, 휠은 확대'; setTimeout(() => { hint.hidden = true }, 7000)
+let tPrev = 0; function step(ms) { const f = Math.min(3, (ms - tPrev) / 16.7); tPrev = ms; for (const k of held) ACT[k]?.(f); if (spin) turn(.007 * f, 0)
+  if (!pt.size && Math.hypot(vx, vy) > .15) { move(vx * f, vy * f); const g = .93 ** f; vx *= g; vy *= g; if (Math.hypot(vx, vy) <= .15) refresh() }
+  const h = hAt(tgt.x, tgt.z); if (h !== null) tgt.y += (h + 20 - tgt.y) * Math.min(1, .08 * f) }
+const fit = () => { R.setSize(innerWidth, innerHeight); C.setViewOffset(innerWidth, innerHeight, -side() / 2, 0, innerWidth, innerHeight); C.aspect = innerWidth / innerHeight; C.updateProjectionMatrix() }; addEventListener('resize', fit); fit()
+const at = () => D.places.find((p) => p[0] === location.hash.slice(1)) || D.places[0]; addEventListener('hashchange', () => { if (!toApt()) jump(at()) }); jump(at())
+function toApt() { const k = location.hash.match(/^#apt-(\w+-\w+)/)?.[1]; if (!k) return false; const a = H?.ap.find((x) => x[0] === k); if (a) { visit(a[1], a[2], a[3]); open('ap', a) } return true }
+const qi = document.getElementById('q'), rs = document.getElementById('rs'), sq = (s) => s.toLowerCase().replace(/[\s·()-]/g, ''); let names = null, asked = null
+const all = () => asked ??= fetch('data/names.json').then((r) => r.json()).then((n) => { names = n; seek() }).catch(() => { asked = null })
+const visit = (n, e, m) => { window.track?.('map_search', n); jump(['', n, e, m]); card.hidden = true; go.hidden = false; rs.replaceChildren(); qi.value = n; qi.blur(); hint.hidden = true }
+const SHORT = { dmc: '디지털미디어시티', 디엠씨: '디지털미디어시티', 디엠시: '디지털미디어시티', 구디: '구로디지털단지', 가디: '가산디지털단지', 고터: '고속터미널', 동역사: '동대문역사문화공원', ddp: '동대문역사문화공원' } // 줄여 부르는 역 이름. 끝의 '근처'는 뺀다
+function seek() { let k = sq(qi.value).replace(/(근처|주변|인근|부근)$/, ''); const sh = k.replace(/역$/, ''); if (Object.hasOwn(SHORT, sh)) k = SHORT[sh] + '역'; rs.replaceChildren(); if (!k) return; const R = [], seen = new Set(), add = (L, w) => { for (const [n, e, m] of L) { const s = sq(n), i = s.indexOf(k); if (i < 0) continue; const id = s + (e >> 9) + '_' + (m >> 9); if (seen.has(id)) continue; seen.add(id); R.push([(i ? 10 : 0) + w + Math.min(9, s.length - k.length) / 10, n, e, m]) } }
+  add(D.st, 0); add(D.places.map((p) => [p[1], p[2], p[3]]), 1); add(D.lm.map((p) => [p[1], p[2], p[3]]), 1); add((H?.ap || []).map((a) => [a[1], a[2], a[3]]), 1.5); add(names || [], 2); for (const d of DL || []) for (const a of d[3]) { const x = sq(a[1]), i = x.indexOf(k); if (i >= 0 && !HK.has(a[0])) R.push([(i ? 10 : 0) + 1.8 - Math.min(a[2], 5000) / 1e4 + Math.min(9, x.length - k.length) / 10, a[1], d[1], d[2], d, `${d[0]}, 동 가운데로 이동`]) } R.sort((a, b) => a[0] - b[0])
+  for (const [, n, e, m, dg, sub] of R.slice(0, 6)) { const l = document.createElement('li'), b = document.createElement('button'), near = D.places.reduce((a, p) => { const d = Math.hypot(p[2] - e, p[3] - m); return d < a[0] ? [d, p[1]] : a }, [1e9, '']); b.type = 'button'; b.textContent = sub ? `${n} (${sub})` : n === near[1] ? n : `${n} (${near[1]} 근처)`; b.onclick = () => { visit(n, e, m); if (dg) open('dl', dg, n, true) }; l.append(b); rs.append(l) }
+  if (!R.length) { const l = document.createElement('li'), p = document.createElement('p'); p.textContent = names ? '지도에 없는 이름이에요' : '찾는 중'; l.append(p); rs.append(l) } }
+qi.addEventListener('focus', () => { all(); deals() }); qi.addEventListener('input', seek); document.getElementById('find').addEventListener('submit', (e) => { e.preventDefault(); rs.querySelector('button')?.click() }); cv.addEventListener('pointerdown', () => { rs.replaceChildren(); qi.blur(); go.classList.remove('on') })
+const v3 = new THREE.Vector3(); let last = 0, want = 0, shot = 0, sx = 1e9, sz = 0, sd = 1
+// 실거래 · 경매 · 공매: data/house.json(web/house.py)
+var H = null, tags = [], sel = { ap: true, au: true }; const HN = new Set(), HK = new Set(), won = (v) => { const e = Math.floor(v / 10000), m = Math.round(v % 10000); return e ? `${e}억${m ? ' ' + m.toLocaleString() : ''}` + (m ? '만' : '') + ' 원' : `${m.toLocaleString()}만 원` }, eok = (v) => v >= 10000 ? `${(v / 10000).toFixed(v < 1e6 ? 1 : 0).replace(/\.0$/, '')}억` : `${Math.round(v / 100) / 10}천만`
+const day = (s) => `${+s.slice(4, 6)}월 ${+s.slice(6, 8)}일`, ymd = (s) => `${+s.slice(0, 4)}년 ${+s.slice(5, 7)}월 ${+s.slice(8, 10)}일`, cnt = (L) => { const c = L.filter((a) => a[0]).length; return [c && `경매 ${c}`, L.length - c && `공매 ${L.length - c}`].filter(Boolean).join(' · ') }
+const now8 = () => { const d = new Date(Date.now() + 324e5).toISOString(); return d.slice(0, 16).replace(/[-T:]/g, '') }
+fetch('data/house.json').then((r) => { if (!r.ok) throw 0; return r.json() }).then((h) => { const t = now8(), live = (L) => L.filter((a) => a[7] >= t); for (const a of h.ap) { a[8] = live(a[8]); HN.add(a[7]); HK.add(a[0]) } h.dg = h.dg.map((d) => [d[0], d[1], d[2], live(d[3])]).filter((d) => d[3].length); H = h; if (names) seek(); toApt() }).catch(() => { document.querySelector('.chips').hidden = true })
+const el_ = (t, x, c) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (c) e.className = c; return e }, link = (h, x) => { const a = el_('a', x); a.href = h; if (!h.startsWith(JIP)) { a.target = '_blank'; a.rel = 'noopener' }; return a }
+const onbid = (u) => { const a = (u || '').split('-'); return a.length === 5 && a.every(Boolean) ? `https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=${a[0]}&onbidCltrno=${a[1]}&onbidPbancNo=${a[2]}&pbctNo=${a[3]}&pbctCdtnNo=${a[4]}` : 'https://www.onbid.co.kr' }
+// 건물이나 땅을 누르면: 가까운 단지, 없으면 그 동의 실거래 목록(data/deals.json)
+let DL = null, dlAsk = null; const deals = () => dlAsk ??= fetch('data/deals.json').then((r) => { if (!r.ok) throw 0; return r.json() }).then((d) => { DL = d; if (qi.value && document.activeElement === qi) seek(); return d }).catch(() => { dlAsk = null; return null })
+const inPoly = (f, x, y) => { let c = false; for (let i = 0, j = f.length - 2; i < f.length; j = i, i += 2) if ((f[i + 1] > y) !== (f[j + 1] > y) && x < (f[j] - f[i]) * (y - f[i + 1]) / (f[j + 1] - f[i + 1]) + f[i]) c = !c; return c }
+function pick(px, py) { // 화면 점에서 쏜 선이 처음 닿는 건물이나 땅
+  const o = C.position, d = new THREE.Vector3(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2, .5).unproject(C).sub(o).normalize(); if (d.y > -.01) return null
+  for (let t = Math.max(0, (o.y - tgt.y - 420) / -d.y), n = 0; n < 2500; n++, t += 4) { const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t, T = tileOf(x, z); if (!T?.d) { if (y < tgt.y - 50) return null; continue } const g = hAt(x, z); if (y <= g) return [x, z, false]
+    const e = O[0] + x, m = O[1] - z, bx = (e - Math.floor(e / 1000) * 1000) * 10, by = (m - Math.floor(m / 1000) * 1000) * 10; T.bb ??= T.d.b.map(([, , f]) => { let a = 1e9, b = 1e9, c = -1e9, h = -1e9; for (let i = 0; i < f.length; i += 2) { a = Math.min(a, f[i]); c = Math.max(c, f[i]); b = Math.min(b, f[i + 1]); h = Math.max(h, f[i + 1]) } return [a, b, c, h] })
+    for (let i = 0; i < T.bb.length; i++) { const q = T.bb[i]; if (bx < q[0] || bx > q[2] || by < q[1] || by > q[3] || y - g > T.d.b[i][1] / 10) continue; if (inPoly(T.d.b[i][2], bx, by)) return [(q[0] + q[2]) / 20 + Math.floor(e / 1000) * 1000 - O[0], O[1] - ((q[1] + q[3]) / 20 + Math.floor(m / 1000) * 1000), true] } }
+  return null }
+async function tap(px, py) { const p = pick(px, py); if (!p || !H) return; const e = O[0] + p[0], m = O[1] - p[1], near = (L, i) => L.reduce((a, x) => { const d = Math.hypot(x[i] - e, x[i + 1] - m); return d < a[0] ? [d, x] : a }, [1e9, null])
+  const a = near(H.ap, 2), n = [...live.values()].flatMap((t) => t.names || []), b = near(n, 1); if (a[0] < 220 && a[0] <= b[0] + 60) return open('ap', a[1]); if (!p[2] && b[0] > 200) return
+  const L = await deals(); if (!L) return; const d = near(L, 1); if (d[0] < 2500) open('dl', d[1], b[0] < 160 ? b[1][0] : '') }
+document.querySelector('.eco').addEventListener('click', () => window.track?.('nav_economy'))
+for (const a of document.querySelectorAll('.yt')) a.addEventListener('click', () => window.track?.('map_youtube', '채널'))
+const JIP = 'https://hotoo-class.github.io/jip/nopwd/'
+const py = (m) => `${m}㎡(${Math.round(m / 3.3058)}평)`, left = (s) => Math.round((Date.UTC(+s.slice(0, 4), s.slice(4, 6) - 1, +s.slice(6, 8)) - Date.UTC(+now8().slice(0, 4), now8().slice(4, 6) - 1, +now8().slice(6, 8))) / 864e5)
+const bar = (r) => { const b = el_('div', undefined, 'bar'), i = el_('i'); b.setAttribute('aria-hidden', 'true'); i.style.width = `${Math.max(2, Math.min(100, r * 100))}%`; b.append(i); return b }, pct = (r) => r < .1 ? (r * 100).toFixed(1).replace(/\.0$/, '') : Math.round(r * 100)
+const sum = (R) => { const l = el_('dl', undefined, 'sum'); for (const [a, b] of R) { const q = el_('div'); q.append(el_('dt', a), el_('dd', b)); l.append(q) } return l }
+function lot(a) { // [경매 1 · 공매 0, 종류, 주소, 넓이, 시작 값, 감정가, 유찰, 입찰 때, 사건번호, 온비드 번호]
+  const l = el_('li', undefined, 'it ' + (a[0] ? 'bid' : 'pub')), t = el_('div', undefined, 't'), n = left(a[7]), r = a[4] && a[5] ? a[4] / a[5] : 0, end = a[0] ? '입찰' : '마감'
+  t.append(el_('b', `${a[0] ? '법원 경매' : '공매'} · ${a[1]}`), el_('span', n ? `${n}일 뒤 ${end}` : `오늘 ${end}`, n <= 7 ? 'hot' : '')); l.append(t)
+  const p = el_('p', a[4] ? won(a[4]) : '값은 공고에서 확인', 'pr'); if (a[4]) p.append(el_('small', '부터')); l.append(p)
+  if (r) l.append(bar(r), el_('p', r < .995 ? `감정가 ${won(a[5])}의 ${pct(r)}%` : `감정가 ${won(a[5])} 그대로`))
+  l.append(el_('p', a[2].replace(/^\S+(특별시|광역시|특별자치시|특별자치도|도) /, '') + (a[3] ? `, ${py(a[3])}` : ''), 's'), el_('p', `${day(a[7])} ${a[0] ? '입찰' : '입찰 마감'}, ${a[6] ? `${a[6]}번 유찰` : '첫 입찰'}${a[0] ? `, 사건번호 ${a[8]}` : ''}`, 's'))
+  if (a[6] >= 5 || (r && r < .3)) l.append(el_('p', `${a[6] ? `${a[6]}번이나 아무도 사지 않았어요. ` : '감정가보다 많이 낮아요. '}떠안을 보증금이나 권리가 있는지 먼저 확인하세요.`, 'w'))
+  const g = a[0] ? link('https://www.courtauction.go.kr', '사건번호 복사하고 법원경매정보 열기') : link(onbid(a[9]), '온비드에서 이 물건 보기'); g.className = 'go'; if (a[0]) g.addEventListener('click', () => { navigator.clipboard?.writeText(a[8]).catch(() => {}) }); l.append(g); return l }
+function lots(L) { const f = document.createDocumentFragment(), u = el_('ul'), more = el_('button', '', 'more'), S3 = [['입찰 빠른 순', (a, b) => a[7].localeCompare(b[7])], ['많이 내린 순', (a, b) => (a[5] && a[4] ? a[4] / a[5] : 9) - (b[5] && b[4] ? b[4] / b[5] : 9)], ['낮은 값 순', (a, b) => (a[4] || 1e12) - (b[4] || 1e12)]]; let n = 0, Q = L
+  const add = () => { for (const a of Q.slice(n, n + 10)) u.append(lot(a)); n += 10; more.style.display = n >= Q.length ? 'none' : ''; more.textContent = `${Q.length - n}건 더 보기` }, by = (i) => { Q = [...L].sort(S3[i][1]); n = 0; u.replaceChildren(); add() }
+  if (L.length > 1) { const s = el_('div', undefined, 'sort'); S3.forEach(([x], i) => { const b = el_('button', x); b.setAttribute('aria-pressed', !i); b.onclick = () => { [...s.children].forEach((c) => c.setAttribute('aria-pressed', c === b)); by(i) }; s.append(b) }); f.append(s) }
+  more.onclick = add; by(0); f.append(u, more, el_('p', '표시한 값은 입찰을 시작하는 값이에요. 실제 낙찰가는 더 높을 수 있어요.')); return f }
+const same = (L, d) => L?.find((x) => x[0] === d[0] && Math.hypot(x[1] - d[1], x[2] - d[2]) < 1500)
+const VU = 'https://hotoo-class.github.io/jip/data/', VD = fetch(VU + 'videos.json').then((r) => r.ok ? r.json() : null).catch(() => null)   // 우리 영상(realestate/videos.py가 공개된 것만 고름). 못 받으면 안 보인다
+function vids(au, at) { const box = el_('div', undefined, 'vids'); (at || card).append(box); VD.then((D) => { const L = (au ? D?.au : D?.hot)?.slice(0, at ? 3 : 1); if (!L?.length) return box.remove(); box.append(el_('h3', au ? '경매, 영상으로 보기' : '요즘 경제 뉴스, 영상으로 보기'))
+  for (const v of L) { const a = link('https://youtu.be/' + v[0], ''), i = el_('img', undefined, v[4] ? '' : 'tall'); i.src = `${VU}vid/${v[0]}.webp`; i.alt = ''; i.loading = 'lazy'; a.append(i, el_('b', v[1])); a.onclick = () => window.track?.('youtube_video', '3D ' + v[1]); box.append(a) } }) }
+{ const n = el_('section'); go.append(n); vids(false, n) }
+function open(t, d, nm, found) { card.replaceChildren(); const x = el_('button', wide() ? '← 동네 목록' : '닫기', 'x'); x.onclick = () => { card.hidden = true; go.hidden = false }; card.append(x); go.classList.remove('on'); go.hidden = true
+  if (t === 'ap') { card.append(el_('h2', d[1]), el_('p', [d[4] && `${d[4]}년 준공`, d[5] && `${d[5].toLocaleString()}세대`].filter(Boolean).join(', '))); const l = el_('ul')
+    for (const [m, p, on, pk] of d[6]) { const r = el_('li', undefined, 'it'), q = el_('div', undefined, 't'); q.append(el_('b', `전용 ${py(m)}`), el_('span', `${ymd(on)} 거래`)); r.append(q, el_('p', won(p), 'pr'), bar(p / pk), el_('p', p >= pk ? '모아 둔 거래 가운데 가장 높은 값이에요' : `모아 둔 거래 최고가 ${won(pk)}의 ${pct(p / pk)}%, ${won(pk - p)} 낮아요`, 's')); l.append(r) }
+    const g = link(`${JIP}#apt-${d[0]}-${d[6][0][0]}`, '이 단지 거래 모두 보기'); g.className = 'go main'; card.append(l, g); if (d[8].length) card.append(el_('h3', `이 단지에 나온 ${cnt(d[8])}`), lots(d[8])) }
+  else if (t === 'dl') { const k = sq(nm || '').replace('아파트', ''), L = k ? [...d[3]].sort((a, b) => sq(b[1]).includes(k) - sq(a[1]).includes(k)) : d[3], u = el_('ul', undefined, 'row'), more = el_('button', '', 'more'); let n = 0
+    const add = () => { for (const a of L.slice(n, n + 20)) { const l = el_('li'), g = link(`${JIP}#apt-${a[0]}-${a[3]}`, ''), w = el_('div'); w.append(el_('b', a[1]), el_('span', `전용 ${py(a[3])}, ${ymd(a[5])}`)); g.append(w, el_('b', eok(a[4]))); l.append(g); u.append(l) } n += 20; more.style.display = n >= L.length ? 'none' : ''; more.textContent = `${L.length - n}곳 더 보기` }; more.onclick = add; add()
+    const V = L.map((a) => a[4]); card.append(el_('h2', `${d[0]} 아파트 실거래`), el_('p', found === 'au' ? '단지마다 가장 최근에 신고된 거래예요.' : found ? `${nm}의 정확한 자리는 아직 몰라 ${d[0]} 가운데로 옮겼어요.` : `${nm ? `누른 곳은 ${nm} 근처예요. ` : ''}이 건물의 거래를 찾지 못해 가까운 동의 단지를 보여 드려요.`))
+    if (L.length > 1) card.append(sum([['단지', `${L.length}곳`], ['가장 낮은 값', eok(Math.min(...V))], ['가장 높은 값', eok(Math.max(...V))]])); card.append(u, more)
+    const o = same(H?.dg, d); if (o) { const b = el_('button', `${d[0]} ${cnt(o[3])} 보기`, 'go'); b.onclick = () => open('dg', o); card.append(b) } }
+  else { const c = d[3].filter((a) => a[0]).length, D0 = d[3].map((a) => a[7]).sort()[0]; card.append(el_('h2', `${d[0]} 경매·공매`), el_('p', '정확한 물건 자리가 아니라 동 가운데에 모아 보여 드려요.'), sum([['법원 경매', `${c}건`], ['공매', `${d[3].length - c}건`], ['가장 빠른 입찰', day(D0)]]), lots(d[3]))
+    const b = el_('button', `${d[0]} 아파트 실거래 보기`, 'go main'); b.hidden = true; card.append(b); deals().then((L) => { const o = same(L, d); if (o && o[3].length) { b.hidden = false; b.onclick = () => open('dl', o, '', 'au') } }) }
+  vids(t === 'au' || t === 'dg')
+  card.append(el_('p', `국토교통부 실거래가, 법원경매정보, 온비드 자료. ${ymd(H.day)} 기준`, 'src')); card.scrollTop = 0; card.hidden = false; hint.hidden = true; window.track?.(t === 'au' || t === 'dg' ? 'map_auction' : 'map_apt', t === 'ap' ? d[1] : d[0]) }
+for (const [id, k] of [['tAp', 'ap'], ['tAu', 'au']]) { const b = document.getElementById(id); b.onclick = () => { sel[k] = !sel[k]; b.setAttribute('aria-pressed', sel[k]) } }
+{ let dn = null; cv.addEventListener('pointerdown', (e) => { dn = pt.size === 1 && e.button === 0 ? [e.clientX, e.clientY, performance.now()] : null }); cv.addEventListener('pointerup', (e) => { if (!dn || performance.now() - dn[2] > 380 || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 7) return; const t = tags.find((t) => Math.abs(t[1] - e.clientX) < t[5] + 6 && Math.abs(t[2] - e.clientY) < 22); if (t) open(t[3] === 'ap' ? 'ap' : t[6], t[4]); else tap(e.clientX, e.clientY) }) }
+cv.style.cursor = 'grab'; cv.addEventListener('pointermove', (e) => { if (!pt.size) cv.style.cursor = tags.some((t) => Math.abs(t[1] - e.clientX) < t[5] + 6 && Math.abs(t[2] - e.clientY) < 14) ? 'pointer' : 'grab' })
+function labels() { // 가까운 단지 이름
+  const L = []; if (dist < 2300) for (const t of live.values()) for (const [n, e, no] of t.names || []) { const x = e - O[0], z = -(no - O[1]), d = Math.hypot(x - tgt.x, z - tgt.z); if (d < dist * .85 && !(H && sel.ap && HN.has(n))) L.push([d * 1.3, n, x, z]) }
+  for (const m of D.lm) { const x = m[2] - O[0], z = -(m[3] - O[1]), d = Math.hypot(x - tgt.x, z - tgt.z); if (d < Math.max(900, dist * 1.3)) L.push([d * .2, m[1], x, z, 'lm']) }
+  for (const m of D.st) { const x = m[1] - O[0], z = -(m[2] - O[1]), d = Math.hypot(x - tgt.x, z - tgt.z); if (d < Math.max(900, dist * 1.3)) L.push([d * .4, m[0], x, z, 'st']) }
+  if (H && dist < 3000) for (const a of H.ap) { const au = sel.au && a[8].length; if (!sel.ap && !au) continue; const x = a[2] - O[0], z = -(a[3] - O[1]), d = Math.hypot(x - tgt.x, z - tgt.z); if (d < dist * .9) L.push([d * (au ? .5 : .8), a[1] + (sel.ap ? `\t${eok(a[6][0][1])}` : '') + (au ? ' ' + cnt(a[8]) : ''), x, z, au ? 'au' : 'ap', a, 'ap']) }
+  if (H && sel.au) for (const g of H.dg) { const x = g[1] - O[0], z = -(g[2] - O[1]), d = Math.hypot(x - tgt.x, z - tgt.z); if (d < Math.max(1200, dist * 1.2)) L.push([d * .45, `${g[0]}\t${cnt(g[3])}`, x, z, 'au', g, 'dg']) }
+  L.sort((a, b) => a[0] - b[0]); const used = [], out = []; for (const [, n, x, z, c, data, kind] of L) { v3.set(x, (hAt(x, z) || 0) + (c === 'st' ? 25 : 70), z).project(C); if (v3.z > 1) continue; const X = (v3.x + 1) / 2 * innerWidth, Y = (1 - v3.y) / 2 * innerHeight, w = n.length * 6 + 12; if (X < w + side() || X > innerWidth - w || (X + w > innerWidth - 136 && Y < (wide() ? 262 : 314)) || Y < (wide() ? 84 : 130) || Y > innerHeight - (wide() ? 50 : 118) || used.some((u) => Math.abs(u[0] - X) < u[2] + w && Math.abs(u[1] - Y) < 30)) continue; used.push([X, Y, w]); out.push([n, X, Y, c || '', data, w, kind]); if (out.length > (LOW ? 11 : 20)) break }
+  tags = out.filter((o) => o[4]);
+  while (lb.children.length < out.length) lb.append(document.createElement('div')); [...lb.children].forEach((d, i) => { const o = out[i]; d.hidden = !o; if (o) { { const [a, b] = o[0].split('\t'); d.textContent = a; if (b) { const q = document.createElement('b'); q.textContent = b; d.append(q) } } d.className = o[3]; d.style.transform = `translate(${o[1] | 0}px,${o[2] | 0}px) translate(-50%,-50%)` } }) }
+R.setAnimationLoop((ms) => { work(); step(ms); glide(ms); compass(); uni.uT.value = ms / 1000
+  let y = tgt.y + dist * Math.sin(el); const x = tgt.x + dist * Math.cos(el) * Math.sin(az), z = tgt.z + dist * Math.cos(el) * Math.cos(az), h = hAt(x, z); if (h !== null) y = Math.max(y, h + 3); C.position.set(x, y, z); C.lookAt(tgt); C.near = Math.max(1, dist * .02); C.updateProjectionMatrix(); sky.position.copy(C.position); S.fog.near = dist * .7 + 500; S.fog.far = dist * .8 + RAD * .95
+  if (dirty) { dirty = false; want = ms }
+  if (want && (Math.hypot(tgt.x - sx, tgt.z - sz) > dist * .12 || Math.abs(dist / sd - 1) > .15 || ms - want > 120 || ms - shot > 700)) { want = 0; shot = ms; sx = tgt.x; sz = tgt.z; sd = dist; const r = Math.min(LOW ? 1500 : 2600, Math.max(180, dist * 1.25)); sun.target.position.set(tgt.x, tgt.y, tgt.z); sun.position.copy(sun.target.position).addScaledVector(sunDir, 3000); Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 100, far: 6500 }); sun.shadow.camera.updateProjectionMatrix(); R.shadowMap.needsUpdate = true }
+  if (ms - last > 90) { last = ms; labels() } R.render(S, C) })
+window.__cam = (o) => { if (o.az !== undefined) az = o.az; if (o.el !== undefined) el = o.el; if (o.dist) dist = o.dist; if (o.x !== undefined) { tgt.x = o.x; tgt.z = o.z } dirty = true; refresh() }
+window.__info = () => ({ q: queue.length, tri: R.info.render.triangles, calls: R.info.render.calls, x: tgt.x, z: tgt.z, az, el, dist })
+</script></body></html>
